@@ -9,7 +9,6 @@ const messages = [
 export function App() {
   return <div>
     <Steps />
-    <Steps />
     <Counter />
   </div>
 }
