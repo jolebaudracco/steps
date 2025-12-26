@@ -9,7 +9,6 @@ const messages = [
 export function App() {
   return <div>
     <Steps />
-    <Counter />
   </div>
 }
 
@@ -45,24 +44,27 @@ function Steps () {
           <div className={step >= 2 ? "active" : ""}>2</div>
           <div className={step >= 3 ? "active" : ""}>3</div>
         </div>
+    
+
       <p className='message'>
         Steps {step}: {messages[step-1]}
         {/* {test.name} */}
       </p>
-      <div className='buttons'>
-        <button 
-          style={{backgroundColor: '#7950f2', color: '#fff'}} 
-          onClick={handlePrevious}
-          >
-            Previous
-        </button>
-        <button 
-          style={{backgroundColor: '#7950f2', color: '#fff'}} 
-          onClick={handleNext}
 
-          >
-            Next
-        </button>
+      
+      <div className='buttons'>
+        <Button 
+          bgColor="#7950f2" 
+          textColor="#fff" 
+          onClick={handlePrevious} 
+          ><span>👈</span>Previous<span>🎅</span>
+        </Button>
+        <Button 
+          bgColor="#7950f2" 
+          textColor="#fff" 
+          onClick={handleNext} 
+          ><span>🎅</span> Next <span>👉</span>
+        </Button>
       </div>
     </div>
     )}
@@ -70,39 +72,14 @@ function Steps () {
   )
 }
 
-
-function Counter() {
-  const [count, setCount] = useState(0);
-  const [step, setStep] = useState(1);
-
-  const date = new Date("June 21 2027");
-  date.setDate(date.getDate() + count);
-  return (
-    <div>
-      <div>
-        <button onClick={() => setStep((s) => s - 1)}>-</button>
-        <span>Step: {step}</span>
-        <button onClick={() => setStep((s) => s + 1)}>+</button>
-      </div>
-
-      <div>
-        <button onClick={() => setCount((c) => c - step)}>-</button>
-        <span>Count: {count}</span>
-        <button onClick={() => setCount((c) => c + step)}>+</button>
-      </div>
-
-      <p>
-        <span>
-          {count === 0
-            ? "Today is "
-            : count > 0
-            ? `${count} days from today is `
-            : `${Math.abs(count)} days ago was `}
-        </span>
-        <span>{date.toDateString()}</span>
-      </p>
-    </div>
-  );
-}
-
 export default App
+
+
+function Button({textColor, bgColor, onClick, children}){
+  return <button 
+    style={{backgroundColor: bgColor, color: textColor}} 
+    onClick={onClick}
+    >
+      {children}
+  </button>
+}
