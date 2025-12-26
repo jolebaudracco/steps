@@ -9,6 +9,14 @@ const messages = [
 export function App() {
   return <div>
     <Steps />
+    <StepMessage step={1}>
+        <p>Pass in Content</p>
+        <p>✌️</p>
+    </StepMessage>
+    <StepMessage step={2}>
+        <p>Read childrenn prop</p>
+        <p>😁</p>
+    </StepMessage>
   </div>
 }
 
@@ -44,14 +52,17 @@ function Steps () {
           <div className={step >= 2 ? "active" : ""}>2</div>
           <div className={step >= 3 ? "active" : ""}>3</div>
         </div>
-    
 
-      <p className='message'>
-        Steps {step}: {messages[step-1]}
-        {/* {test.name} */}
-      </p>
+      <StepMessage step={step}>{}
+        <div className='buttons'>
+          <Button bgColor='#e7e7e7' textColor='#333' 
+          onClick={() => alert(`Learn how to ${messages[step-1]}`)}
+          >
+            Learn how
+          </Button>
+        </div>
+      </StepMessage>
 
-      
       <div className='buttons'>
         <Button 
           bgColor="#7950f2" 
@@ -74,6 +85,13 @@ function Steps () {
 
 export default App
 
+
+function StepMessage({step, children}) {
+  return <div className='message'>
+    <h3>Steps {step}</h3>
+    {children}
+  </div>
+}
 
 function Button({textColor, bgColor, onClick, children}){
   return <button 
